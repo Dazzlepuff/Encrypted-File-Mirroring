@@ -5,7 +5,6 @@ import os
 import secrets
 import socket
 import sys
-import tempfile
 from hashlib import sha256
 from pathlib import Path
 
@@ -14,6 +13,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 
 from shared.crypto_utils import decrypt_file, generate_mirror_key
+from shared.files import atomic_write
 from shared.protocol import (
     ACK_KEY_BYTES,
     PORT,
@@ -67,18 +67,6 @@ def create_ack_key(key_dir: Path) -> None:
     print(f"Created the shared ACK key at {ack_path}")
 
 
-def _save_file(destination: Path, plaintext: bytes) -> None:
-    temporary_path = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as handle:
-            temporary_path = Path(handle.name)
-            handle.write(plaintext)
-        os.replace(temporary_path, destination)
-    finally:
-        if temporary_path is not None:
-            temporary_path.unlink(missing_ok=True)
-
-
 def receive_file(
     connection: socket.socket,
     private_key: RSAPrivateKey,
@@ -100,7 +88,7 @@ def receive_file(
         if metadata.version == previous.version and metadata.digest != previous.digest:
             raise ProtocolError("File version is already in use for a different digest")
 
-    _save_file(output_dir / metadata.relative_path, plaintext)
+    atomic_write(output_dir / metadata.relative_path, plaintext)
     latest[lookup_name] = metadata
     return metadata, encrypted.nonce
 

@@ -1,1 +1,26 @@
-node_modules
+# Installed dependencies and generated Truffle output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+build/
+
+# Local demo files and state
+main_files/
+mirror_files/
+.*-state/
+ganache-db/
+logs/
+*.sqlite3
+*.sqlite3-*
+
+# Local credentials
+keys/
+*.pem
+*.key
+.env
+.env.local
+ack_key.bin
+upload_token.txt
+azure_upload_token.txt
+ganache-seed

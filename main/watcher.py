@@ -19,12 +19,12 @@ from web3.exceptions import Web3Exception
 
 from main.sender import load_mirror_public_key, read_source, send_snapshot
 from shared.chain_client import DEFAULT_ARTIFACT, DEFAULT_RPC_URL, ChainClient, ChainError
-from shared.protocol import PORT, ProtocolError, TransferMetadata, is_safe_filename, read_ack_key
+from shared.files import is_watchable_filename
+from shared.protocol import PORT, ProtocolError, TransferMetadata, read_ack_key
 
 
 DEBOUNCE_SECONDS = 0.6
 RETRY_SECONDS = 5.0
-TEMP_SUFFIXES = {".bak", ".crdownload", ".part", ".swp", ".swx", ".temp", ".tmp"}
 
 
 class FileChanges(FileSystemEventHandler):
@@ -184,7 +184,7 @@ class FolderMirror:
 
 
 def _schedule(due: dict[str, float], name: str) -> None:
-    if is_safe_filename(name) and Path(name).suffix.lower() not in TEMP_SUFFIXES:
+    if is_watchable_filename(name):
         due[name] = max(due.get(name, 0), monotonic() + DEBOUNCE_SECONDS)
 
 
