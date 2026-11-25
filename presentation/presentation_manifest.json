@@ -1,0 +1,15 @@
+{
+  "slides": 12,
+  "notes": 12,
+  "presenter": "Owen Chilson",
+  "team": [
+    "Owen Chilson",
+    "Artyom Megega"
+  ],
+  "notesWords": 2643,
+  "estimatedMinutesAt135WordsPerMinute": 19.6,
+  "notesFormat": "Full spoken narration only; sources stored separately.",
+  "pending": [],
+  "evidence": "Slide 10: user-supplied terminal output and independent desktop hash checks; not screenshots. Version 2 confirmed by FileRegistry readback.",
+  "previewNote": "Previews are generated from the same layout model; they are not a PowerPoint application render."
+}

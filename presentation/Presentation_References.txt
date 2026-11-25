@@ -1,0 +1,12 @@
+Slide 1: 19.pdf, page 19; README.md
+Slide 2: 19.pdf, page 19
+Slide 3: docs/AZURE.md; main/sender.py; shared/chain_client.py
+Slide 4: README.md; docs/AZURE.md; requirements.txt; package.json; migrations/2_deploy_registry.js
+Slide 5: main/upload.py; main/watcher.py; shared/files.py
+Slide 6: shared/crypto_utils.py; shared/protocol.py
+Slide 7: mirror/receiver.py; shared/protocol.py; main/sender.py
+Slide 8: contracts/FileRegistry.sol; shared/chain_client.py; migrations/2_deploy_registry.js
+Slide 9: main/watcher.py; main/sender.py; shared/chain_client.py
+Slide 10: User-supplied upload, MIRROR, Azure sha256sum, and FileRegistry output; independent Get-FileHash checks of desktop source and mirror files
+Slide 11: shared/protocol.py; shared/files.py; main/watcher.py; mirror/receiver.py; test/; package.json
+Slide 12: 19.pdf, page 19; README.md; project source

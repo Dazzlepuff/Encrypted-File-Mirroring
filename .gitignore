@@ -11,6 +11,7 @@ mirror_files/
 .*-state/
 ganache-db/
 logs/
+client-sample.txt
 *.sqlite3
 *.sqlite3-*
 

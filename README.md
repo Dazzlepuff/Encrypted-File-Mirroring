@@ -92,13 +92,18 @@ restart MIRROR and watch the queued update finish.
 
 ## Submission checklist
 
+The [12-slide presentation and full narration script](presentation/README.md)
+are ready to open in PowerPoint on another computer. The deck includes the
+observed Azure/desktop update results and version-two blockchain confirmation.
+
 - Show a remote upload into MAIN, automatic mirroring, and matching hashes on
   MAIN, MIRROR, and Ganache. Capture at least one update and one failure or
   recovery example with the command and observed result.
 - Include source, dependency manifests, the Solidity contract and migration,
   setup notes and architecture, and screenshots or logs.
 - Submit the **15–20 minute narrated PowerPoint** and the **separate short
-  video of real MAIN/MIRROR synchronization** listed in Lecture 22, pp. 60–61.
+  video of real MAIN/MIRROR synchronization** listed in the supplied `19.pdf`,
+  page 19.
 - Upload the group submission in D2L and verify that it was received.
 
 Keep RSA private keys, ACK keys, upload tokens, and generated state in the
