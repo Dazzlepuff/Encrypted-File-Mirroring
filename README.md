@@ -1,4 +1,4 @@
-# Encrypted file mirroring
+# Encrypted File Mirroring
 
 This Python prototype mirrors a file between two machines and records a version only after the receiver confirms the transfer. A local Ethereum development chain stores file identifiers, digests and version numbers. File contents stay off the chain.
 
@@ -31,17 +31,16 @@ py -m venv .venv
 npm.cmd ci
 ```
 
-For the existing two-machine deployment, install the Python dependencies and
-follow the [Azure deployment guide](docs/AZURE.md). You can run the full demo on one
+The [Azure deployment guide](docs/AZURE.md) describes the original two-machine setup and uses its existing paths. You can run the full demo on one
 Windows machine with the steps below.
 
 ### Run the local demo
 
-Open terminals in the repo. In each Python terminal, set:
+Open terminals in the repo. If you already have demo keys, use the folder that contains your existing `keys` directory for `$demoDir`. For a new demo, use the following settings in each Python terminal.
 
 ```powershell
 $python = '.\.venv\Scripts\python.exe'
-$demoDir = "$env:LOCALAPPDATA\csci312-blockchain-final-demo"
+$demoDir = "$env:LOCALAPPDATA\Encrypted-File-Mirroring-demo"
 ```
 
 1. **Ganache.** Start it in its own terminal.
