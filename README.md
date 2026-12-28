@@ -1,17 +1,23 @@
-# CSCI 312 final — Encrypted file mirroring
+# Encrypted file mirroring
 
-MAIN accepts a token-authenticated HTTP upload into its watched directory. The
-watcher encrypts the file with AES-256-GCM and wraps the AES key with MIRROR's
-RSA-3072 public key. MIRROR decrypts the file, checks its SHA-256, saves it
-atomically, and returns an HMAC-SHA256 acknowledgment tied to the transfer
-nonce. MAIN verifies the acknowledgment, then records the file ID, hash, and
-version in the Truffle-deployed FileRegistry contract on Ganache.
+This Python prototype mirrors a file between two machines and records a version only after the receiver confirms the transfer. A local Ethereum development chain stores file identifiers, digests and version numbers. File contents stay off the chain.
 
-**Demo path:** client → MAIN upload → watcher → MIRROR → verified ACK → FileRegistry
+## Follow one update
 
-The watcher skips unchanged hashes and keeps a checkpoint of pending versions
-so a failed transfer can resume. FileRegistry stores the SHA-256 and version
-for each file ID.
+1. [MAIN](main/upload.py) accepts an authenticated upload. The [watcher](main/watcher.py) checks the content digest, skips unchanged files and tracks pending work for retries.
+2. The [sender](main/sender.py) encrypts the file with AES-256-GCM and wraps its file key with the receiver’s RSA public key.
+3. [MIRROR](mirror/receiver.py) verifies the decrypted file’s SHA-256 digest, saves the file atomically and sends an authenticated acknowledgment tied to the transfer.
+4. MAIN verifies the acknowledgment before recording the version and digest in [FileRegistry](contracts/FileRegistry.sol).
+
+## What the demonstration established
+
+We uploaded two versions under the same name. The receiver accepted both updates, and the second digest matched across MAIN, MIRROR and the registry. This was a manual demonstration on a development chain.
+
+## Repeatable checks to add
+
+- Upload identical content twice and confirm that the version stays unchanged.
+- Interrupt the receiver, restore it and verify that the pending version finishes once.
+- Compare the final digests at both endpoints and in the registry after a restart.
 
 ## Start on your laptop
 
@@ -26,7 +32,7 @@ npm.cmd ci
 ```
 
 For the existing two-machine deployment, install the Python dependencies and
-follow the [Azure resume guide](docs/AZURE.md). You can run the full demo on one
+follow the [Azure deployment guide](docs/AZURE.md). You can run the full demo on one
 Windows machine with the steps below.
 
 ### Run the local demo
@@ -90,21 +96,6 @@ bytes keeps the same version. To show recovery, stop MIRROR, upload a changed
 version, check that the chain still shows the last confirmed version, then
 restart MIRROR and watch the queued update finish.
 
-## Submission checklist
+## Deployment notes
 
-The [12-slide presentation and full narration script](presentation/README.md)
-are ready to open in PowerPoint on another computer. The deck includes the
-observed Azure/desktop update results and version-two blockchain confirmation.
-
-- Show a remote upload into MAIN, automatic mirroring, and matching hashes on
-  MAIN, MIRROR, and Ganache. Capture at least one update and one failure or
-  recovery example with the command and observed result.
-- Include source, dependency manifests, the Solidity contract and migration,
-  setup notes and architecture, and screenshots or logs.
-- Submit the **15–20 minute narrated PowerPoint** and the **separate short
-  video of real MAIN/MIRROR synchronization** listed in the supplied `19.pdf`,
-  page 19.
-- Upload the group submission in D2L and verify that it was received.
-
-Keep RSA private keys, ACK keys, upload tokens, and generated state in the
-local demo or VPS runtime directory.
+Keep private keys, acknowledgment keys, upload tokens and runtime state outside the repository. The local demo uses a development chain. The [walkthrough](presentation/README.md) documents the observed two-version transfer and verification.
